@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"/>
+<meta name="theme-color" content="#0F6E56"/>
+<meta name="mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+<meta name="apple-mobile-web-app-title" content="MCS Staff"/>
+<link rel="manifest" href="manifest.json"/>
+<title>Melbourne Cleaning Solutions</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{width:100%;min-height:100vh;font-family:Arial,sans-serif;background:#f5f5f5;color:#1a1a1a;font-size:16px;}
+.screen{display:none;}.screen.active{display:block;}
+.wrap{max-width:100%;padding:0.75rem;}
+.card{background:#fff;border:1px solid #e0e0e0;border-radius:12px;padding:1.25rem;margin-bottom:1rem;}
+.btn{padding:12px 20px;border-radius:8px;border:1px solid #ccc;background:#fff;cursor:pointer;font-size:15px;color:#1a1a1a;font-family:Arial,sans-serif;width:100%;}
+.btn-primary{background:#0F6E56;color:#fff;border-color:#0F6E56;}
+.btn-danger{background:#fef2f2;color:#991f1f;border-color:#fca5a5;}
+.btn-warn{background:#fef3c7;color:#633806;border-color:#d97706;}
+.btn-blue{background:#eff6ff;color:#1d4ed8;border-color:#93c5fd;}
+.btn-sm{padding:6px 14px;font-size:13px;width:auto;}
+.label{font-size:13px;color:#666;margin-bottom:5px;display:block;}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ccc;border-radius:8px;font-size:15px;font-family:Arial,sans-serif;margin-bottom:4px;-webkit-appearance:none;}
+textarea{min-height:80px;resize:vertical;}
+.badge{display:inline-block;padding:3px 10px;border-radius:6px;font-size:12px;font-weight:bold;}
+.badge-in{background:#d1fae5;color:#065f46;}.badge-out{background:#f3f4f6;color:#6b7280;}
+.tbl{width:100%;border-collapse:collapse;font-size:13px;}
+.tbl th{text-align:left;padding:8px 6px;border-bottom:1px solid #e5e7eb;color:#6b7280;font-weight:600;}
+.tbl td{padding:8px 6px;border-bottom:1px solid #f3f4f6;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100px;}
+.nav{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap;}
+.nav-btn{padding:8px 14px;border-radius:8px;border:1px solid #e0e0e0;background:#fff;cursor:pointer;font-size:13px;color:#666;font-family:Arial,sans-serif;}
+.nav-btn.active{background:#0F6E56;color:#fff;border-color:#0F6E56;}
+.msg-box{background:#fef3c7;border:1px solid #d97706;border-radius:8px;padding:12px 14px;margin-bottom:8px;}
+.err{color:#dc2626;font-size:13px;margin-top:4px;display:none;}
+.header-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.25rem;}
+.avatar{width:42px;height:42px;border-radius:50%;background:#a7f3d0;display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:bold;color:#065f46;flex-shrink:0;}
+.loading{text-align:center;padding:2rem;color:#888;font-size:14px;}
+.spinner{display:inline-block;width:20px;height:20px;border:2px solid #e0e0e0;border-top-color:#0F6E56;border-radius:50%;animation:spin 0.8s linear infinite;margin-right:8px;vertical-align:middle;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.topbar{background:linear-gradient(135deg,#0F6E56,#87CEEB);color:#fff;padding:14px 1rem;display:flex;align-items:center;gap:12px;}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px;}
+@media(max-width:400px){.grid2{grid-template-columns:1fr;}}
+.stat-card{background:#f9fafb;border-radius:8px;padding:14px;}
+.stat-label{font-size:12px;color:#6b7280;margin-bottom:4px;}
+.stat-val{font-size:26px;font-weight:bold;}
+.gps-box{border-radius:8px;padding:12px 14px;margin-bottom:12px;font-size:14px;}
+.gps-ok{background:#f0fdf4;border:1px solid #86efac;color:#065f46;}
+.gps-fail{background:#fef2f2;border:1px solid #fca5a5;color:#991f1f;}
+.gps-checking{background:#eff6ff;border:1px solid #93c5fd;color:#1d4ed8;}
+.install-banner{background:#E1F5EE;border:1px solid #0F6E56;border-radius:10px;padding:12px 14px;margin-bottom:1rem;display:none;}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:10px;}
+@media(max-width:400px){.grid3{grid-template-columns:1fr;}}
+</style>
+</head>
+<body>
+ 
+<div class="topbar">
+  <div style="width:40px;height:40px;background:rgba(255,255,255,0.25);border-radius:10px;display:flex;align-items:center;justify-content:center;">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z" stroke="#fff" stroke-width="2" fill="none"/><polyline points="9,22 9,12 15,12 15,22" stroke="#fff" stroke-width="2" fill="none"/></svg>
+  </div>
+  <div>
+    <div style="font-size:17px;font-weight:bold;">Melbourne Cleaning Solutions</div>
+    <div style="font-size:12px;opacity:0.85;">Staff sign-in portal</div>
+  </div>
+</div>
+ 
+<!-- INSTALL BANNER -->
+<div id="install-banner" class="install-banner" style="margin:0.75rem 0.75rem 0;">
+  <p style="font-size:14px;font-weight:bold;color:#0F6E56;margin-bottom:4px;">Install this app</p>
+  <p style="font-size:13px;color:#085041;margin-bottom:8px;">Add to your home screen for quick access</p>
+  <button class="btn btn-primary btn-sm" onclick="installApp()" style="width:auto;">Install app</button>
+</div>
+ 
+<!-- STAFF LOGIN -->
+<div id="screen-login" class="screen active">
+  <div class="wrap">
+    <div class="card" style="margin-top:1rem;">
+      <p style="font-size:18px;font-weight:bold;margin-bottom:1.25rem;text-align:center;">Staff login</p>
+      <div id="login-loading" class="loading"><span class="spinner"></span>Loading...</div>
+      <div id="login-form" style="display:none;">
+        <div style="margin-bottom:14px;">
+          <span class="label">Employee ID</span>
+          <input type="text" id="login-id" placeholder="e.g. EMP001" oninput="lookupEmployee()" style="text-transform:uppercase;font-size:16px;"/>
+          <div id="emp-name-display" style="margin-top:8px;padding:10px 12px;background:#f0fdf4;border:1px solid #86efac;border-radius:8px;font-size:15px;color:#065f46;display:none;"></div>
+          <span style="color:#dc2626;font-size:13px;display:none;" id="emp-not-found">Employee ID not found.</span>
+        </div>
+        <div style="margin-bottom:16px;">
+          <span class="label">PIN</span>
+          <input type="password" id="login-pin" placeholder="Enter your PIN" maxlength="6" style="font-size:18px;letter-spacing:4px;"/>
+          <span class="err" id="login-err">Incorrect PIN. Try again.</span>
+        </div>
+        <button class="btn btn-primary" onclick="doLogin()" style="font-size:16px;padding:14px;">Sign in</button>
+        <div style="text-align:center;margin-top:16px;">
+          <button class="btn" onclick="show('screen-admin-login')" style="font-size:14px;border:none;background:none;color:#0F6E56;width:auto;">Admin login</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ADMIN LOGIN -->
+<div id="screen-admin-login" class="screen">
+  <div class="wrap">
+    <div class="card" style="margin-top:1rem;">
+      <p style="font-size:18px;font-weight:bold;margin-bottom:1.25rem;text-align:center;">Admin login</p>
+      <div style="margin-bottom:16px;"><span class="label">Admin password</span><input type="password" id="admin-pw" placeholder="Enter admin password"/><span class="err" id="admin-err">Incorrect password.</span></div>
+      <button class="btn btn-primary" onclick="doAdminLogin()" style="font-size:16px;padding:14px;">Login as admin</button>
+      <div style="text-align:center;margin-top:16px;"><button class="btn" onclick="show('screen-login')" style="font-size:14px;border:none;background:none;color:#0F6E56;width:auto;">Back to staff login</button></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- STAFF SCREEN -->
+<div id="screen-staff" class="screen">
+  <div class="wrap">
+    <div class="header-bar" style="margin-top:0.75rem;">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <div class="avatar" id="staff-avatar">AB</div>
+        <div><p style="font-size:16px;font-weight:bold;" id="staff-welcome">Welcome</p><p style="font-size:13px;color:#666;" id="staff-id-label">ID:</p></div>
+      </div>
+      <button class="btn btn-sm" onclick="logout()" style="color:#666;">Log out</button>
+    </div>
+    <div id="urgent-banner" style="display:none;margin-bottom:1rem;"></div>
+    <div class="card">
+      <p style="font-size:16px;font-weight:bold;margin-bottom:14px;">Sign in / sign off</p>
+      <div style="margin-bottom:12px;">
+        <span class="label">Location</span>
+        <select id="staff-location" onchange="checkGPS()" style="font-size:15px;">
+          <option value="">-- select location --</option>
+        </select>
+      </div>
+      <div style="margin-bottom:12px;">
+        <span class="label">Current status</span>
+        <div style="padding:12px;border:1px solid #e0e0e0;border-radius:8px;font-size:14px;color:#666;" id="staff-status-display">Not signed in</div>
+      </div>
+      <div id="gps-status" class="gps-box gps-checking" style="display:none;"></div>
+      <div style="margin-bottom:14px;"><span class="label">Comments (optional)</span><textarea id="staff-comment" placeholder="Any notes about this shift..."></textarea></div>
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" onclick="doSignIn()" style="font-size:15px;">Sign in</button>
+        <button class="btn btn-danger" onclick="doSignOff()" style="font-size:15px;">Sign off</button>
+      </div>
+      <p style="font-size:13px;color:#888;margin-top:8px;text-align:center;" id="staff-time-display"></p>
+    </div>
+    <div class="card">
+      <p style="font-size:15px;font-weight:bold;margin-bottom:10px;">My recent shifts</p>
+      <div style="overflow-x:auto;"><table class="tbl"><thead><tr><th>Date</th><th>Location</th><th>In</th><th>Out</th><th>Notes</th></tr></thead><tbody id="staff-shifts"></tbody></table></div>
+    </div>
+  </div>
+</div>
+ 
+<!-- ADMIN SCREEN -->
+<div id="screen-admin" class="screen">
+  <div class="wrap">
+    <div class="header-bar" style="margin-top:0.75rem;">
+      <p style="font-size:16px;font-weight:bold;">Admin dashboard</p>
+      <button class="btn btn-sm" onclick="logout()" style="color:#666;">Log out</button>
+    </div>
+    <div class="nav">
+      <button class="nav-btn active" onclick="adminTab('shifts')">Shifts</button>
+      <button class="nav-btn" onclick="adminTab('employees')">Staff</button>
+      <button class="nav-btn" onclick="adminTab('locations')">Locations</button>
+      <button class="nav-btn" onclick="adminTab('messages')">Messages</button>
+    </div>
+ 
+    <div id="admin-tab-shifts">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:1rem;">
+        <div class="stat-card"><div class="stat-label">Today</div><div class="stat-val" id="stat-shifts">—</div></div>
+        <div class="stat-card"><div class="stat-label">Active</div><div class="stat-val" id="stat-in">—</div></div>
+        <div class="stat-card"><div class="stat-label">Staff</div><div class="stat-val" id="stat-emp">—</div></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <p style="font-size:15px;font-weight:bold;">Shift records</p>
+          <button class="btn btn-sm" onclick="loadShifts()">Refresh</button>
+        </div>
+        <div id="shifts-loading" class="loading"><span class="spinner"></span>Loading...</div>
+        <div style="overflow-x:auto;display:none;" id="shifts-table-wrap">
+          <table class="tbl" style="min-width:500px;">
+            <thead><tr><th>ID</th><th>Name</th><th>Location</th><th>In</th><th>Out</th><th>Status</th><th>Notes</th></tr></thead>
+            <tbody id="admin-shifts-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+ 
+    <div id="admin-tab-employees" style="display:none;">
+      <div class="card">
+        <p style="font-size:15px;font-weight:bold;margin-bottom:12px;">Add new employee</p>
+        <div class="grid2">
+          <div><span class="label">First name</span><input type="text" id="new-fname" placeholder="First name"/></div>
+          <div><span class="label">Last name</span><input type="text" id="new-lname" placeholder="Last name"/></div>
+        </div>
+        <div class="grid2">
+          <div><span class="label">Email</span><input type="email" id="new-email" placeholder="email@example.com"/></div>
+          <div><span class="label">Mobile</span><input type="tel" id="new-mobile" placeholder="04xx xxx xxx"/></div>
+        </div>
+        <div class="grid2">
+          <div><span class="label">Location</span><select id="new-location"><option value="">-- select --</option></select></div>
+          <div><span class="label">PIN (4-6 digits)</span><input type="password" id="new-pin" placeholder="e.g. 1234" maxlength="6"/></div>
+        </div>
+        <span class="err" id="new-emp-err" style="margin-bottom:8px;"></span>
+        <button class="btn btn-primary" onclick="addEmployee()">Add employee</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <p style="font-size:15px;font-weight:bold;">Current employees</p>
+          <button class="btn btn-sm" onclick="loadEmployees(true)">Refresh</button>
+        </div>
+        <div id="emp-loading" class="loading"><span class="spinner"></span>Loading...</div>
+        <div style="overflow-x:auto;display:none;" id="emp-table-wrap">
+          <table class="tbl" style="min-width:500px;">
+            <thead><tr><th>ID</th><th>First</th><th>Last</th><th>Location</th><th>Email</th><th>Mobile</th><th>Action</th></tr></thead>
+            <tbody id="emp-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+ 
+    <div id="admin-tab-locations" style="display:none;">
+      <div class="card">
+        <p style="font-size:15px;font-weight:bold;margin-bottom:8px;">Add new location</p>
+        <p style="font-size:13px;color:#666;margin-bottom:12px;">Go to Google Maps, right-click your site and copy the coordinates. Or use the GPS button below.</p>
+        <div><span class="label">Location name</span><input type="text" id="new-loc-name" placeholder="e.g. City Office"/></div>
+        <div class="grid2">
+          <div><span class="label">Latitude</span><input type="text" id="new-loc-lat" placeholder="-37.8136"/></div>
+          <div><span class="label">Longitude</span><input type="text" id="new-loc-lng" placeholder="144.9631"/></div>
+        </div>
+        <span class="err" id="new-loc-err" style="margin-bottom:8px;"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" onclick="addLocation()" style="flex:1;">Add location</button>
+          <button class="btn btn-blue btn-sm" onclick="getCurrentCoords()" style="flex:1;">Use my GPS</button>
+        </div>
+        <div id="current-coords" style="display:none;margin-top:10px;padding:10px 12px;background:#eff6ff;border:1px solid #93c5fd;border-radius:8px;font-size:13px;color:#1d4ed8;"></div>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <p style="font-size:15px;font-weight:bold;">Current locations</p>
+          <button class="btn btn-sm" onclick="loadLocations(true)">Refresh</button>
+        </div>
+        <div id="loc-loading" class="loading"><span class="spinner"></span>Loading...</div>
+        <div style="display:none;" id="loc-table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Name</th><th>Lat</th><th>Lng</th><th>Action</th></tr></thead>
+            <tbody id="loc-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+ 
+    <div id="admin-tab-messages" style="display:none;">
+      <div class="card">
+        <p style="font-size:15px;font-weight:bold;margin-bottom:12px;">Send urgent message</p>
+        <div style="margin-bottom:10px;"><span class="label">Message</span><textarea id="urgent-msg-text" placeholder="Type your urgent message here..."></textarea></div>
+        <button class="btn btn-warn" onclick="sendUrgentMsg()">Send to all staff</button>
+      </div>
+      <div class="card">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
+          <p style="font-size:15px;font-weight:bold;">Sent messages</p>
+          <button class="btn btn-sm" onclick="loadMessages(true)">Refresh</button>
+        </div>
+        <div id="msg-loading" class="loading" style="display:none;"><span class="spinner"></span>Loading...</div>
+        <div id="sent-messages-list"><p style="font-size:13px;color:#888;">No messages sent yet.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+ 
+<script>
+var SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbzZ3I_5UzG8dNKQEVmND5KNK9AP94cljFOOxLNK7v9gUNQOIn2Egty6S_xHH9Du3zLFWQ/exec';
+var ADMIN_PW = 'admin123';
+var state = { employees:[], locations:[], currentUser:null, isAdmin:false, signedIn:false };
+var deferredPrompt = null;
+ 
+window.addEventListener('beforeinstallprompt', function(e) {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('install-banner').style.display = 'block';
+});
+ 
+function installApp() {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.then(function(){ deferredPrompt = null; document.getElementById('install-banner').style.display = 'none'; });
+}
+ 
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(function(e){ console.log('SW error:', e); });
+}
+ 
+function api(params) {
+  var qs = Object.keys(params).map(function(k){ return encodeURIComponent(k)+'='+encodeURIComponent(params[k]); }).join('&');
+  return fetch(SCRIPT_URL + '?' + qs, {redirect:'follow'}).then(function(r){ return r.json(); }).catch(function(){ return {success:false, error:'Network error'}; });
+}
+ 
+function show(id) { document.querySelectorAll('.screen').forEach(function(s){ s.classList.remove('active'); }); document.getElementById(id).classList.add('active'); window.scrollTo(0,0); }
+function logout() { state.currentUser=null; state.isAdmin=false; state.signedIn=false; show('screen-login'); loadEmployees(false); }
+ 
+function getDistanceMetres(lat1,lng1,lat2,lng2) {
+  var R=6371000, dLat=(lat2-lat1)*Math.PI/180, dLng=(lng2-lng1)*Math.PI/180;
+  var a=Math.sin(dLat/2)*Math.sin(dLat/2)+Math.cos(lat1*Math.PI/180)*Math.cos(lat2*Math.PI/180)*Math.sin(dLng/2)*Math.sin(dLng/2);
+  return R*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a));
+}
+ 
+function checkGPS() {
+  var locName=document.getElementById('staff-location').value;
+  if (!locName) return;
+  var loc=state.locations.find(function(l){ return l.name===locName; });
+  if (!loc) return;
+  var box=document.getElementById('gps-status');
+  box.className='gps-box gps-checking'; box.textContent='Checking your location...'; box.style.display='block';
+  navigator.geolocation.getCurrentPosition(function(pos) {
+    var dist=Math.round(getDistanceMetres(pos.coords.latitude,pos.coords.longitude,loc.lat,loc.lng));
+    if (dist<=100) { box.className='gps-box gps-ok'; box.textContent='You are at '+locName+' ('+dist+'m away)'; }
+    else { box.className='gps-box gps-fail'; box.textContent='You are '+dist+'m from '+locName+'. Must be within 100m.'; }
+  }, function() { box.className='gps-box gps-fail'; box.textContent='Could not get location. Please allow location access.'; });
+}
+ 
+function getCurrentCoords() {
+  var el=document.getElementById('current-coords');
+  el.style.display='block'; el.textContent='Getting your location...';
+  navigator.geolocation.getCurrentPosition(function(pos) {
+    var lat=pos.coords.latitude.toFixed(6), lng=pos.coords.longitude.toFixed(6);
+    document.getElementById('new-loc-lat').value=lat;
+    document.getElementById('new-loc-lng').value=lng;
+    el.textContent='Got it! Lat: '+lat+', Lng: '+lng+' — enter name and click Add.';
+  }, function() { el.textContent='Could not get location. Please allow location access.'; });
+}
+ 
+function loadEmployees(fa) {
+  if (!fa) { document.getElementById('login-loading').style.display='block'; document.getElementById('login-form').style.display='none'; }
+  else { document.getElementById('emp-loading').style.display='block'; document.getElementById('emp-table-wrap').style.display='none'; }
+  api({action:'getEmployees'}).then(function(data) {
+    if (!data.success) { document.getElementById('login-loading').innerHTML='<p style="color:red;font-size:13px;">Could not load staff. Please refresh.</p>'; return; }
+    state.employees=data.employees;
+    if (!fa) { document.getElementById('login-loading').style.display='none'; document.getElementById('login-form').style.display='block'; }
+    else { renderEmpTable(); }
+  });
+}
+ 
+function lookupEmployee() {
+  var id=document.getElementById('login-id').value.trim().toUpperCase();
+  var nd=document.getElementById('emp-name-display'), nf=document.getElementById('emp-not-found');
+  nd.style.display='none'; nf.style.display='none';
+  if (!id) return;
+  var emp=state.employees.find(function(e){ return e.id.toUpperCase()===id; });
+  if (emp) { nd.textContent='👤 '+emp.fname+' '+emp.lname; nd.style.display='block'; }
+  else if (id.length>=6) { nf.style.display='block'; }
+}
+ 
+function doLogin() {
+  var id=document.getElementById('login-id').value.trim().toUpperCase(), pin=document.getElementById('login-pin').value, err=document.getElementById('login-err');
+  err.style.display='none';
+  if (!id) { err.textContent='Please enter your Employee ID.'; err.style.display='block'; return; }
+  var emp=state.employees.find(function(e){ return e.id.toUpperCase()===id; });
+  if (!emp||String(emp.pin)!==String(pin)) { err.style.display='block'; return; }
+  state.currentUser=emp; document.getElementById('login-pin').value=''; document.getElementById('login-id').value='';
+  document.getElementById('emp-name-display').style.display='none';
+  loadStaffScreen(); show('screen-staff');
+}
+ 
+function doAdminLogin() {
+  var pw=document.getElementById('admin-pw').value, err=document.getElementById('admin-err');
+  err.style.display='none';
+  if (pw!==ADMIN_PW) { err.style.display='block'; return; }
+  state.isAdmin=true; document.getElementById('admin-pw').value=''; show('screen-admin'); adminTab('shifts'); loadEmployees(false);
+}
+ 
+function loadStaffScreen() {
+  var emp=state.currentUser;
+  document.getElementById('staff-avatar').textContent=emp.fname[0]+emp.lname[0];
+  document.getElementById('staff-welcome').textContent='Hello, '+emp.fname+'!';
+  document.getElementById('staff-id-label').textContent='ID: '+emp.id;
+  document.getElementById('staff-status-display').textContent='Not signed in';
+  document.getElementById('staff-status-display').style.color='#888';
+  document.getElementById('staff-time-display').textContent='';
+  document.getElementById('gps-status').style.display='none';
+  state.signedIn=false; loadLocationsForStaff(); loadMessages(false); loadStaffShifts();
+}
+ 
+function loadLocationsForStaff() {
+  api({action:'getLocations'}).then(function(data) {
+    if (!data.success) return;
+    state.locations=data.locations;
+    var sel=document.getElementById('staff-location');
+    sel.innerHTML='<option value="">-- select location --</option>';
+    data.locations.forEach(function(l){ var o=document.createElement('option'); o.value=l.name; o.textContent=l.name; sel.appendChild(o); });
+  });
+}
+ 
+function doSignIn() {
+  if (state.signedIn) { alert('Already signed in. Please sign off first.'); return; }
+  var locName=document.getElementById('staff-location').value;
+  if (!locName) { alert('Please select your location first.'); return; }
+  var loc=state.locations.find(function(l){ return l.name===locName; });
+  if (!loc) { alert('Location not found. Please contact admin.'); return; }
+  var box=document.getElementById('gps-status');
+  box.className='gps-box gps-checking'; box.textContent='Verifying your location...'; box.style.display='block';
+  navigator.geolocation.getCurrentPosition(function(pos) {
+    var dist=Math.round(getDistanceMetres(pos.coords.latitude,pos.coords.longitude,loc.lat,loc.lng));
+    if (dist>100) { box.className='gps-box gps-fail'; box.textContent='You are '+dist+'m from '+locName+'. Must be within 100m to sign in.'; return; }
+    box.className='gps-box gps-ok'; box.textContent='Location verified! ('+dist+'m from site)';
+    var emp=state.currentUser;
+    api({action:'signIn', empId:emp.id, fname:emp.fname, lname:emp.lname, location:locName, comment:document.getElementById('staff-comment').value})
+      .then(function(data) {
+        if (data.success) { state.signedIn=true; document.getElementById('staff-status-display').textContent='Signed in'; document.getElementById('staff-status-display').style.color='#065f46'; document.getElementById('staff-time-display').textContent='Signed in at '+data.time; document.getElementById('staff-comment').value=''; loadStaffShifts(); }
+      });
+  }, function() { box.className='gps-box gps-fail'; box.textContent='Could not get your location. Please allow location access.'; });
+}
+ 
+function doSignOff() {
+  if (!state.signedIn) { alert('You are not currently signed in.'); return; }
+  var emp=state.currentUser;
+  api({action:'signOff', empId:emp.id, comment:document.getElementById('staff-comment').value})
+    .then(function(data) {
+      if (data.success) { state.signedIn=false; document.getElementById('staff-status-display').textContent='Signed off at '+data.time; document.getElementById('staff-status-display').style.color='#888'; document.getElementById('staff-time-display').textContent=''; document.getElementById('staff-comment').value=''; document.getElementById('gps-status').style.display='none'; loadStaffShifts(); }
+      else { alert('No open shift found. Please sign in first.'); }
+    });
+}
+ 
+function loadStaffShifts() {
+  var emp=state.currentUser;
+  api({action:'getShifts'}).then(function(data) {
+    if (!data.success) return;
+    var mine=data.shifts.filter(function(s){ return s.empId===emp.id; }).reverse().slice(0,5);
+    var tb=document.getElementById('staff-shifts');
+    if (!mine.length) { tb.innerHTML='<tr><td colspan="5" style="color:#888;font-size:13px;padding:10px 0;">No shifts yet.</td></tr>'; return; }
+    tb.innerHTML=mine.map(function(s){ return '<tr><td>'+(s.date||'—')+'</td><td>'+(s.location||'—')+'</td><td>'+(s.signIn||'—')+'</td><td>'+(s.signOff||'—')+'</td><td style="white-space:normal;">'+(s.comment||'—')+'</td></tr>'; }).join('');
+  });
+}
+ 
+function loadShifts() {
+  document.getElementById('shifts-loading').style.display='block'; document.getElementById('shifts-table-wrap').style.display='none';
+  api({action:'getShifts'}).then(function(data) {
+    document.getElementById('shifts-loading').style.display='none'; document.getElementById('shifts-table-wrap').style.display='block';
+    if (!data.success) return;
+    var tf=new Date().toLocaleDateString('en-AU');
+    document.getElementById('stat-shifts').textContent=data.shifts.filter(function(s){ return s.date===tf; }).length;
+    document.getElementById('stat-in').textContent=data.shifts.filter(function(s){ return !s.signOff; }).length;
+    document.getElementById('stat-emp').textContent=state.employees.length;
+    var tb=document.getElementById('admin-shifts-body');
+    if (!data.shifts.length) { tb.innerHTML='<tr><td colspan="7" style="color:#888;padding:10px 0;font-size:13px;">No records yet.</td></tr>'; return; }
+    tb.innerHTML=data.shifts.slice().reverse().map(function(s){ var b=s.signOff?'<span class="badge badge-out">Done</span>':'<span class="badge badge-in">Active</span>'; return '<tr><td>'+s.empId+'</td><td>'+s.fname+' '+s.lname+'</td><td>'+s.location+'</td><td>'+(s.signIn||'—')+'</td><td>'+(s.signOff||'—')+'</td><td>'+b+'</td><td style="white-space:normal;font-size:12px;">'+(s.comment||'—')+'</td></tr>'; }).join('');
+  });
+}
+ 
+function renderEmpTable() {
+  document.getElementById('emp-loading').style.display='none'; document.getElementById('emp-table-wrap').style.display='block';
+  var tb=document.getElementById('emp-table-body');
+  tb.innerHTML=state.employees.map(function(e){ return '<tr><td>'+e.id+'</td><td>'+e.fname+'</td><td>'+e.lname+'</td><td>'+e.location+'</td><td>'+(e.email||'—')+'</td><td>'+(e.mobile||'—')+'</td><td><button class="btn btn-danger btn-sm" onclick="removeEmp(\''+e.id+'\')">Remove</button></td></tr>'; }).join('');
+  document.getElementById('stat-emp').textContent=state.employees.length;
+  var sel=document.getElementById('new-location');
+  sel.innerHTML='<option value="">-- select --</option>';
+  state.locations.forEach(function(l){ var o=document.createElement('option'); o.value=l.name; o.textContent=l.name; sel.appendChild(o); });
+}
+ 
+function addEmployee() {
+  var fn=document.getElementById('new-fname').value.trim(), ln=document.getElementById('new-lname').value.trim(), loc=document.getElementById('new-location').value, pin=document.getElementById('new-pin').value.trim(), email=document.getElementById('new-email').value.trim(), mobile=document.getElementById('new-mobile').value.trim(), err=document.getElementById('new-emp-err');
+  err.style.display='none';
+  if (!fn||!ln) { err.textContent='Please enter first and last name.'; err.style.display='block'; return; }
+  if (!pin||pin.length<4) { err.textContent='PIN must be at least 4 digits.'; err.style.display='block'; return; }
+  api({action:'addEmployee', fname:fn, lname:ln, location:loc, pin:pin, email:email, mobile:mobile}).then(function(data) {
+    if (data.success) { ['new-fname','new-lname','new-pin','new-email','new-mobile'].forEach(function(id){ document.getElementById(id).value=''; }); loadEmployees(true); alert('Employee added! ID: '+data.id); }
+  });
+}
+ 
+function removeEmp(id) {
+  if (!confirm('Remove this employee?')) return;
+  api({action:'removeEmployee', id:id}).then(function(data){ if (data.success) loadEmployees(true); });
+}
+ 
+function loadLocations(fa) {
+  if (fa) { document.getElementById('loc-loading').style.display='block'; document.getElementById('loc-table-wrap').style.display='none'; }
+  api({action:'getLocations'}).then(function(data) {
+    if (!data.success) return;
+    state.locations=data.locations;
+    if (fa) {
+      document.getElementById('loc-loading').style.display='none'; document.getElementById('loc-table-wrap').style.display='block';
+      var tb=document.getElementById('loc-table-body');
+      if (!data.locations.length) { tb.innerHTML='<tr><td colspan="4" style="color:#888;padding:10px 0;font-size:13px;">No locations yet.</td></tr>'; return; }
+      tb.innerHTML=data.locations.map(function(l){ return '<tr><td>'+l.name+'</td><td>'+l.lat+'</td><td>'+l.lng+'</td><td><button class="btn btn-danger btn-sm" onclick="removeLocation(\''+l.name+'\')">Remove</button></td></tr>'; }).join('');
+    }
+  });
+}
+ 
+function addLocation() {
+  var name=document.getElementById('new-loc-name').value.trim(), lat=document.getElementById('new-loc-lat').value.trim(), lng=document.getElementById('new-loc-lng').value.trim(), err=document.getElementById('new-loc-err');
+  err.style.display='none';
+  if (!name||!lat||!lng) { err.textContent='Please enter name, latitude and longitude.'; err.style.display='block'; return; }
+  api({action:'addLocation', name:name, lat:lat, lng:lng}).then(function(data) {
+    if (data.success) { document.getElementById('new-loc-name').value=''; document.getElementById('new-loc-lat').value=''; document.getElementById('new-loc-lng').value=''; document.getElementById('current-coords').style.display='none'; loadLocations(true); alert('Location added!'); }
+  });
+}
+ 
+function removeLocation(name) {
+  if (!confirm('Remove location: '+name+'?')) return;
+  api({action:'removeLocation', name:name}).then(function(data){ if (data.success) loadLocations(true); });
+}
+ 
+function sendUrgentMsg() {
+  var txt=document.getElementById('urgent-msg-text').value.trim();
+  if (!txt) { alert('Please type a message first.'); return; }
+  api({action:'sendMessage', message:txt}).then(function(data){ if (data.success) { document.getElementById('urgent-msg-text').value=''; loadMessages(true); alert('Message sent!'); } });
+}
+ 
+function loadMessages(sl) {
+  if (sl) document.getElementById('msg-loading').style.display='block';
+  api({action:'getMessages'}).then(function(data) {
+    if (sl) document.getElementById('msg-loading').style.display='none';
+    if (!data.success) return;
+    var el=document.getElementById('sent-messages-list');
+    el.innerHTML=!data.messages.length?'<p style="font-size:13px;color:#888;">No messages yet.</p>':data.messages.slice().reverse().map(function(m){ return '<div class="msg-box"><p style="font-size:14px;color:#412402;">'+m.text+'</p><p style="font-size:12px;color:#854f0b;margin-top:4px;">Sent: '+m.time+'</p></div>'; }).join('');
+    var banner=document.getElementById('urgent-banner');
+    if (banner) {
+      if (!data.messages.length) { banner.style.display='none'; return; }
+      banner.style.display='block';
+      banner.innerHTML=data.messages.slice().reverse().map(function(m){ return '<div class="msg-box"><p style="font-size:13px;font-weight:bold;color:#991f1f;margin-bottom:4px;">Urgent message from admin</p><p style="font-size:14px;color:#412402;">'+m.text+'</p><p style="font-size:12px;color:#854f0b;margin-top:4px;">'+m.time+'</p></div>'; }).join('');
+    }
+  });
+}
+ 
+function adminTab(tab) {
+  ['shifts','employees','locations','messages'].forEach(function(t){ document.getElementById('admin-tab-'+t).style.display=t===tab?'block':'none'; });
+  document.querySelectorAll('.nav-btn').forEach(function(b,i){ b.classList.toggle('active',['shifts','employees','locations','messages'][i]===tab); });
+  if (tab==='shifts') loadShifts();
+  if (tab==='employees') { loadLocations(false); loadEmployees(true); }
+  if (tab==='locations') loadLocations(true);
+  if (tab==='messages') loadMessages(true);
+}
+ 
+loadEmployees(false);
+</script>
+</body>
+</html>
